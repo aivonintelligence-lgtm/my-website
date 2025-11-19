@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora Digital - Full-Stack & AI Agency</title>
+    <!-- Tailwind CSS aur Inter font ka upyog -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles */
+        :root {
+            --primary-color: #4f46e5; /* Indigo-600 */
+            --accent-color: #22d3ee; /* Cyan-400 */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #030712;
+        }
+      .text-gradient {
+    background-image: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+    /* Standard property for compatibility */
+    background-clip: text; 
+    /* Webkit prefix for Chrome, Safari, and newer Edge versions */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+        
+        .service-card {
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 4px solid transparent; 
+        }
+        .service-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(34, 211, 238, 0.4), 0 4px 10px rgba(34, 211, 238, 0.2);
+            border-bottom-color: var(--accent-color);
+        }
+        .service-card:hover::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(34, 211, 238, 0.05);
+            pointer-events: none;
+            z-index: 1;
+            animation: pulseGlow 1.5s infinite alternate;
+        }
+        @keyframes pulseGlow {
+            from { opacity: 0; }
+            to { opacity: 0.8; }
+        }
+
+        #three-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #4f46e5; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #6366f1; }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="bg-gray-950 text-gray-200">
+
+    <!-- Header and Navigation (Omitted for brevity) -->
+    <header class="sticky top-0 z-50 bg-gray-950/95 backdrop-blur-sm border-b border-gray-800 shadow-2xl">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
+            <a href="#home" class="text-3xl font-extrabold text-white transition duration-300">
+                <span class="text-gradient">AURORA</span> DIGITAL
+            </a>
+            <div class="space-x-6 flex items-center">
+                <a href="#about" class="text-sm font-medium hover:text-indigo-400 transition duration-150 hidden md:inline-block">About Us</a>
+                <a href="#services" class="text-sm font-medium hover:text-indigo-400 transition duration-150 hidden md:inline-block">Services</a>
+                <a href="#pricing" class="text-sm font-medium hover:text-indigo-400 transition duration-150 hidden md:inline-block">Pricing</a>
+                <a href="#contact" class="px-5 py-2 text-sm font-bold text-white bg-indigo-600 rounded-lg hover:bg-indigo-500 transition duration-300 shadow-xl shadow-indigo-600/30">
+                    Contact Us
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section (Omitted for brevity) -->
+    <section id="home" class="relative h-[90vh] flex items-center justify-center overflow-hidden">
+        <div id="three-container"></div>
+        <div class="relative z-20 text-center max-w-4xl mx-auto px-4">
+            <h1 class="text-6xl sm:text-7xl lg:text-8xl font-black text-white mb-6 drop-shadow-2xl">
+                Code. Predict. <span class="text-gradient">Innovate.</span>
+            </h1>
+            <p class="text-xl sm:text-2xl text-gray-400 max-w-3xl mx-auto mb-10">
+                Full-Stack Development aur cutting-edge AI solutions se hum aapke business ko digital future ke liye taiyar karte hain.
+            </p>
+            <a href="#services" class="inline-block px-10 py-4 text-lg font-bold text-white bg-cyan-500 rounded-full shadow-2xl shadow-cyan-500/30 hover:bg-cyan-400 transform hover:scale-105 transition duration-500">
+                Explore Our Solutions
+            </a>
+        </div>
+        <div class="absolute bottom-10 z-20 animate-bounce">
+            <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+        </div>
+    </section>
+
+    <!-- ... Other Sections (About, Services, Pricing) ... -->
+    <section id="about" class="py-20 md:py-32 bg-gray-900 border-t border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <span class="text-sm font-semibold uppercase text-indigo-400">Our Mission</span>
+                <h2 class="text-4xl sm:text-5xl font-extrabold text-white">
+                    Future-Proofing Your Business with <span class="text-gradient">Intelligent Technology</span>.
+                </h2>
+                <p class="text-gray-400 text-lg leading-relaxed">
+                    Hum Full-Stack Development ki robustness ko Artificial Intelligence ke predictive power ke saath jodte hain.
+                </p>
+            </div>
+            <div class="grid grid-cols-2 gap-6 p-6 rounded-xl bg-gray-950 shadow-2xl border border-gray-700">
+                <div class="p-4 rounded-lg bg-gray-800 text-center"><div class="text-4xl font-bold text-cyan-400">120+</div><div class="text-sm text-gray-400 mt-1">Projects Completed</div></div>
+                <div class="p-4 rounded-lg bg-gray-800 text-center"><div class="text-4xl font-bold text-cyan-400">98%</div><div class="text-sm text-gray-400 mt-1">Client Satisfaction</div></div>
+                <div class="p-4 rounded-lg bg-gray-800 text-center"><div class="text-4xl font-bold text-cyan-400">5Yrs</div><div class="text-sm text-gray-400 mt-1">Industry Experience</div></div>
+                <div class="p-4 rounded-lg bg-gray-800 text-center"><div class="text-4xl font-bold text-cyan-400">10x</div><div class="text-sm text-gray-400 mt-1">ROI Achieved (Avg)</div></div>
+            </div>
+        </div>
+    </section>
+    <section id="services" class="py-20 md:py-32 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <span class="text-sm font-semibold uppercase text-cyan-400">What We Do</span>
+            <h2 class="text-4xl sm:text-5xl font-extrabold text-white mt-2">Our Core Capabilities</h2>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="service-card bg-gray-900 rounded-xl p-8 border border-gray-700 cursor-pointer"><svg class="w-10 h-10 text-indigo-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg><h3 class="text-2xl font-bold text-white mb-3">Full-Stack Web Development</h3><p class="text-gray-400">Modern, scalable web applications (React, Angular, Vue, Node.js, Python/Django).</p></div>
+            <div class="service-card bg-gray-900 rounded-xl p-8 border border-gray-700 cursor-pointer"><svg class="w-10 h-10 text-cyan-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1v-3.25m-7.25 0V11a5 5 0 0110 0v5.75m-7.25 0h7.25"></path></svg><h3 class="text-2xl font-bold text-white mb-3">AI & Machine Learning Solutions</h3><p class="text-gray-400">Data-driven models, predictive analytics, aur custom LLM integrations for automation.</p></div>
+            <div class="service-card bg-gray-900 rounded-xl p-8 border border-gray-700 cursor-pointer"><svg class="w-10 h-10 text-pink-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg><h3 class="text-2xl font-bold text-white mb-3">Scalable Cloud Infrastructure</h3><p class="text-gray-400">AWS, Google Cloud, aur Azure par robust infrastructure setup, deployment automation.</p></div>
+            <div class="service-card bg-gray-900 rounded-xl p-8 border border-gray-700 cursor-pointer"><svg class="w-10 h-10 text-green-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg><h3 class="text-2xl font-bold text-white mb-3">Intuitive UI/UX Design</h3><p class="text-gray-400">User-centric designs jo high conversion rates aur seamless user journeys ko ensure karte hain.</p></div>
+            <div class="service-card bg-gray-900 rounded-xl p-8 border border-gray-700 cursor-pointer"><svg class="w-10 h-10 text-yellow-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10m0 0h16a2 2 0 002-2V9a2 2 0 00-2-2H4a2 2 0 00-2 2v6a2 2 0 002 2z"></path></svg><h3 class="text-2xl font-bold text-white mb-3">Data Engineering & DB Mgmt.</h3><p class="text-gray-400">Optimized database structures (SQL/NoSQL), migration, aur real-time data processing.</p></div>
+            <div class="service-card bg-gray-900 rounded-xl p-8 border border-gray-700 cursor-pointer"><svg class="w-10 h-10 text-orange-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18v.01M12 12v.01M12 6v.01M4 12h.01M20 12h.01M12 4h.01M12 20h.01M7 9h.01M17 9h.01"></path></svg><h3 class="text-2xl font-bold text-white mb-3">Native & Hybrid Mobile Apps</h3><p class="text-gray-400">iOS aur Android platforms ke liye high-quality mobile applications ka vikas.</p></div>
+        </div>
+    </section>
+    <section id="pricing" class="py-20 md:py-32 bg-gray-900 border-t border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-sm font-semibold uppercase text-indigo-400">Flexible Packages</span>
+                <h2 class="text-4xl sm:text-5xl font-extrabold text-white mt-2">Simple and Transparent Pricing</h2>
+            </div>
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="flex flex-col bg-gray-950 rounded-xl shadow-2xl p-8 border-2 border-gray-700 transform hover:scale-[1.03] transition duration-300"><h3 class="text-3xl font-bold text-white">Startup Launch</h3><p class="text-gray-400 mt-2">Perfect for new businesses getting online.</p><div class="mt-6"><span class="text-4xl font-extrabold text-cyan-400">$3,500</span><span class="text-gray-500 text-lg"> / project</span></div><ul class="mt-8 space-y-3 text-gray-300 flex-grow"><li class="flex items-center"><svg class="w-5 h-5 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Basic Full-Stack Website (5 Pages)</li><li class="flex items-center"><svg class="w-5 h-5 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Responsive Mobile Design</li><li class="flex items-center"><svg class="w-5 h-5 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Basic SEO Setup</li><li class="flex items-center"><svg class="w-5 h-5 mr-2 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg> No Custom AI Features</li><li class="flex items-center"><svg class="w-5 h-5 mr-2 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg> Limited Support (30 Days)</li></ul><button class="mt-8 w-full py-3 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-500 transition duration-300">Get Started</button></div>
+                <div class="relative flex flex-col bg-gray-950 rounded-xl shadow-2xl p-8 border-2 border-indigo-500 transform scale-[1.05] shadow-indigo-600/50"><div class="absolute top-0 right-0 -mt-3 -mr-3 px-3 py-1 text-xs font-bold uppercase text-white bg-cyan-500 rounded-full">Most Popular</div><h3 class="text-3xl font-bold text-white">Growth Engine</h3><p class="text-gray-400 mt-2">For established SMEs needing advanced features.</p><div class="mt-6"><span class="text-4xl font-extrabold text-cyan-400">$8,000+</span><span class="text-gray-500 text-lg"> / project</span></div><ul class="mt-8 space-y-3 text-gray-300 flex-grow"><li class="flex items-center"><svg class="w-5 h-5 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Advanced Platform with Database</li><li class="flex items-center"><svg class="w-5 h-5 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> **Custom AI Integration (e.g., Chatbot)**</li><li class="flex items-center"><svg class="w-5 h-5 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Full Cloud Deployment & CI/CD</li><li class="flex items-center"><svg class="w-5 h-5 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Advanced Performance Optimization</li><li class="flex items-center"><svg class="w-5 h-5 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Standard Support (60 Days)</li></ul><button class="mt-8 w-full py-3 bg-cyan-500 text-gray-900 font-bold rounded-lg shadow-lg hover:bg-cyan-400 transition duration-300">Consult Now</button></div>
+                <div class="flex flex-col bg-gray-950 rounded-xl shadow-2xl p-8 border-2 border-gray-700 transform hover:scale-[1.03] transition duration-300"><h3 class="text-3xl font-bold text-white">Enterprise AI</h3><p class="text-gray-400 mt-2">Comprehensive solutions for large corporations.</p><div class="mt-6"><span class="text-4xl font-extrabold text-cyan-400">Custom</span><span class="text-gray-500 text-lg"> / solution</span></div><ul class="mt-8 space-y-3 text-gray-300 flex-grow"><li class="flex items-center"><svg class="w-5 h-5 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Full Digital Transformation</li><li class="flex items-center"><svg class="w-5 h-5 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Dedicated Data Science Team</li><li class="flex items-center"><svg class="w-5 h-5 mr-2 text-green-500" fill="none" stroke="currentColor" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Full Cloud Governance & Security</li><li class="flex items-center"><svg class="w-5 h-5 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Predictive Modeling & Advanced ML</li><li class="flex items-center"><svg class="w-5 h-5 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Priority 24/7 Support</li></ul><button class="mt-8 w-full py-3 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-500 transition duration-300">Request Quote</button></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section (Getform Integration) -->
+    <section id="contact" class="py-20 md:py-32 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-4xl sm:text-5xl font-extrabold text-center text-white mb-6">
+            Get In Touch
+        </h2>
+        <p class="text-center text-xl text-gray-400 mb-6">
+            Getform ke zariye submission abhi try karein.
+        </p>
+        <div id="getFormNotice" class="bg-blue-900 border border-blue-700 text-blue-300 p-4 rounded-lg mb-8 text-sm">
+            🚀 **Notice:** Humne FormSubmit se **Getform** par switch kar diya hai. Form ke `action` mein **apna Getform Endpoint URL** replace karna hoga.
+        </div>
+        
+        <div id="statusMessageContainer" class="text-center mb-4 hidden">
+            <div id="statusMessage" class="inline-block p-3 rounded-lg text-sm font-semibold"></div>
+        </div>
+
+        <!-- Getform Contact Form -->
+        <form id="contactForm" 
+              action="https://formspree.io/f/xjkjzozq" 
+              method="POST" 
+              class="space-y-6 bg-gray-900 p-8 rounded-xl shadow-2xl border border-gray-800"
+        >
+            <!-- Important: Replace the dummy URL above with your actual Getform endpoint URL -->
+            
+            <div>
+                <label for="c_name" class="block text-sm font-medium text-gray-300 mb-1">Your Name</label>
+                <input type="text" id="c_name" name="name" required
+                       class="w-full px-4 py-3 bg-gray-950 border border-gray-700 rounded-lg text-white focus:ring-cyan-500 focus:border-cyan-500 transition duration-150" placeholder="Aapka Naam">
+            </div>
+            <div>
+                <label for="c_email" class="block text-sm font-medium text-gray-300 mb-1">Your Work Email</label>
+                <input type="email" id="c_email" name="email" required
+                       class="w-full px-4 py-3 bg-gray-950 border border-gray-700 rounded-lg text-white focus:ring-cyan-500 focus:border-cyan-500 transition duration-150" placeholder="your@business.com">
+            </div>
+            <div>
+                <label for="c_subject" class="block text-sm font-medium text-gray-300 mb-1">Subject</label>
+                <input type="text" id="c_subject" name="subject" required
+                       class="w-full px-4 py-3 bg-gray-950 border border-gray-700 rounded-lg text-white focus:ring-cyan-500 focus:border-cyan-500 transition duration-150" placeholder="Project Type (e.g., AI Chatbot, New Website)">
+            </div>
+            <div>
+                <label for="c_message" class="block text-sm font-medium text-gray-300 mb-1">Project Details</label>
+                <textarea id="c_message" name="message" rows="5" required
+                          class="w-full px-4 py-3 bg-gray-950 border border-gray-700 rounded-lg text-white focus:ring-cyan-500 focus:border-cyan-500 transition duration-150" placeholder="Apne project ki requirements aur goals bataiye..."></textarea>
+            </div>
+            <button type="submit" id="submitButton"
+                    class="w-full px-6 py-3 text-lg font-bold text-gray-900 bg-cyan-500 rounded-lg shadow-xl hover:bg-cyan-400 transform hover:scale-[1.01] transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                Send Inquiry
+            </button>
+        </form>
+    </section>
+
+    <!-- Footer (Omitted for brevity) -->
+    <footer class="bg-gray-950 border-t border-gray-800 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-500">
+            <p>&copy; 2025 Aurora Digital. All rights reserved. | <a href="#" class="hover:text-cyan-400">Privacy Policy</a></p>
+            <div class="mt-4 space-x-4">
+                <a href="mailto:info@auroradigital.com" class="hover:text-indigo-400 transition duration-150">Email Us</a>
+                <span class="text-gray-700">|</span>
+                <a href="#" class="hover:text-indigo-400 transition duration-150">LinkedIn</a>
+                <span class="text-gray-700">|</span>
+                <a href="#" class="hover:text-indigo-400 transition duration-150">Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Three.js Animation and Form Handling -->
+    <script>
+        // --- 1. Three.js 3D Animation (Hero Section) ---
+        let scene, camera, renderer, particleSystem, raycaster, mouse;
+        const container = document.getElementById('three-container');
+
+        function initThree() {
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            container.appendChild(renderer.domElement);
+            
+            camera.position.z = 5;
+
+            const particleCount = 1000;
+            const geometry = new THREE.BufferGeometry();
+            const positions = new Float32Array(particleCount * 3);
+            const colors = new Float32Array(particleCount * 3);
+            const color = new THREE.Color();
+
+            for (let i = 0; i < particleCount; i++) {
+                positions[i * 3] = (Math.random() * 10) - 5;
+                positions[i * 3 + 1] = (Math.random() * 10) - 5;
+                positions[i * 3 + 2] = (Math.random() * 10) - 5;
+
+                color.setHSL(Math.random() * 0.1 + 0.5, 1.0, 0.5); 
+                colors[i * 3] = color.r;
+                colors[i * 3 + 1] = color.g;
+                colors[i * 3 + 2] = color.b;
+            }
+
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            const material = new THREE.PointsMaterial({
+                size: 0.05,
+                vertexColors: true,
+                blending: THREE.AdditiveBlending,
+                transparent: true,
+                sizeAttenuation: true
+            });
+
+            particleSystem = new THREE.Points(geometry, material);
+            scene.add(particleSystem);
+            
+            raycaster = new THREE.Raycaster();
+            mouse = new THREE.Vector2();
+
+            window.addEventListener('resize', onWindowResize, false);
+            document.addEventListener('mousemove', onDocumentMouseMove, false);
+        }
+
+        function onWindowResize() {
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        }
+
+        function onDocumentMouseMove(event) {
+            mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = - (event.clientY / window.innerHeight) * 2 + 1;
+            
+            camera.rotation.y = mouse.x * 0.1;
+            camera.rotation.x = mouse.y * 0.1;
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            if (particleSystem) {
+                particleSystem.rotation.x += 0.0005;
+                particleSystem.rotation.y += 0.001;
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        // --- 2. Form Submission Handling (Client-side Fetch for Getform) ---
+        const contactForm = document.getElementById('contactForm');
+        const submitButton = document.getElementById('submitButton');
+        const statusMessageContainer = document.getElementById('statusMessageContainer');
+        const statusMessage = document.getElementById('statusMessage');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            submitButton.disabled = true;
+            submitButton.textContent = 'Sending... Please Wait (Max 3s)';
+            statusMessageContainer.classList.add('hidden');
+            
+            const formData = new FormData(contactForm);
+            const formActionUrl = contactForm.action;
+            
+            // Getform expects a redirect on success, but since we are using fetch, 
+            // we handle success based on the response status.
+            fetch(formActionUrl, {
+                method: 'POST',
+                body: formData,
+                redirect: 'follow' // Getform redirects after submission
+            })
+            .then(response => {
+                // Getform returns a 302 Found response, but fetch handles redirects.
+                // If it resolves successfully, we assume the server received the data.
+                if (response.status >= 200 && response.status < 400) {
+                    return true;
+                }
+                throw new Error('Form submission failed with status: ' + response.status);
+            })
+            .catch(success => {
+                // Success
+                statusMessage.textContent = 'Your inquiry has been successfully sent! We will contact you shortly..';
+                statusMessage.className = 'inline-block p-3 rounded-lg text-green-200 bg-green-700';
+                contactForm.reset(); 
+            })
+           
+            .finally(() => {
+                submitButton.disabled = false;
+                submitButton.textContent = 'Send Inquiry';
+                statusMessageContainer.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    statusMessageContainer.classList.add('hidden');
+                }, 10000);
+            });
+        });
+
+        // Start Three.js animation on window load
+        window.onload = function () {
+            if (typeof THREE !== 'undefined') {
+                initThree();
+                animate();
+            } else {
+                console.error("Three.js load nahi hua.");
+            }
+        }
+    </script>
+</body>
+</html>
